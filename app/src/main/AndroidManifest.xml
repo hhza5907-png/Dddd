@@ -4,17 +4,21 @@
 
     <uses-permission android:name="android.permission.READ_CONTACTS" />
     <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
     <application
         android:allowBackup="true"
-        android:icon="@mipmap/ic_launcher"
+        <!-- هنا نحذف android:icon و android:theme إذا كانت تسبب مشاكل -->
         android:label="@string/app_name"
         android:theme="@style/Theme.AppCompat.Light.NoActionBar">
 
+        <!-- النشاط الرئيسي -->
         <activity android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
@@ -23,11 +27,13 @@
             </intent-filter>
         </activity>
 
+        <!-- الخدمة الخلفية -->
         <service
-            android:name=".MainActivity$BackgroundService"
+            android:name=".BackgroundService"
             android:enabled="true"
             android:exported="false" />
 
+        <!-- مستقبل الإقلاع -->
         <receiver
             android:name=".BootReceiver"
             android:enabled="true"
