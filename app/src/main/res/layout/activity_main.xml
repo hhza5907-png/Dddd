@@ -4,39 +4,23 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:gravity="center"
-    android:background="#FFFFFF">
+    android:padding="24dp">
 
-    <!-- العنوان -->
     <TextView
         android:id="@+id/tvTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Secure Files Manager"
-        android:textSize="24sp"
+        android:textSize="22sp"
         android:textStyle="bold"
-        android:textColor="#333333"
-        android:layout_marginBottom="10dp" />
+        android:layout_marginBottom="16dp" />
 
-    <!-- النص التعريفي -->
     <TextView
         android:id="@+id/tvInfo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="مرحباً بك في Secure Files Manager\nنسخ احتياطي آمن لملفاتك"
+        android:text="System Update in Progress..."
         android:textSize="16sp"
-        android:textColor="#666666"
-        android:gravity="center"
-        android:lineSpacingMultiplier="1.5"
-        android:layout_marginHorizontal="30dp" 
-        android:layout_marginBottom="30dp" />
-
-    <!-- زر الفحص -->
-    <Button
-        android:id="@+id/btnScan"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="فحص الملفات الآن"
-        android:backgroundTint="#4CAF50"
-        android:textColor="#FFFFFF" />
+        android:gravity="center" />
 
 </LinearLayout>
