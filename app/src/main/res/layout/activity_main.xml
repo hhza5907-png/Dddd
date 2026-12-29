@@ -1,90 +1,110 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F7FA">
+    android:orientation="vertical"
+    android:background="#F4F6F9">
 
+    <!-- الشريط العلوي -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="#1565C0"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:padding="20dp"
+        android:elevation="6dp">
 
-        <!-- ترويسة التطبيق -->
         <TextView
-            android:id="@+id/tvTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Secure Files Manager"
-            android:textColor="#1A237E"
-            android:textSize="26sp"
-            android:textStyle="bold"
-            android:layout_marginTop="16dp" />
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/tvStorage"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="مدير الحماية والمزامنة السحابية"
-            android:textColor="#5C6BC0"
-            android:textSize="14sp"
-            android:layout_marginBottom="24dp" />
+            android:text="جارٍ حساب المساحة التخزينية..."
+            android:textColor="#E3F2FD"
+            android:textSize="13sp"
+            android:layout_marginTop="4dp" />
 
-        <!-- بطاقة الحالة -->
-        <LinearLayout
+        <ProgressBar
+            android:id="@+id/progressStorage"
+            style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="#FFFFFF"
-            android:elevation="4dp"
-            android:orientation="vertical"
-            android:padding="20dp"
-            android:layout_marginBottom="16dp">
+            android:layout_height="8dp"
+            android:layout_marginTop="10dp"
+            android:progress="45"
+            android:progressTint="#64B5F6"
+            android:progressBackgroundTint="#0D47A1" />
+    </LinearLayout>
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="حالة النظام"
-                android:textColor="#212121"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="8dp" />
+    <!-- بطاقات التصنيفات السريعة -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="12dp"
+        android:weightSum="3">
 
-            <TextView
-                android:id="@+id/tvStorage"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="المساحة المتاحة: -- | الحالة: محمي"
-                android:textColor="#2E7D32"
-                android:textSize="14sp"
-                android:layout_marginBottom="8dp" />
+        <Button
+            android:id="@+id/btnImages"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:text="الصور"
+            android:textColor="#1565C0"
+            android:backgroundTint="#FFFFFF"
+            android:textSize="13sp" />
 
-            <TextView
-                android:id="@+id/tvStatus"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="جميع الخدمات تعمل في وضع الاستعداد."
-                android:textColor="#616161"
-                android:textSize="14sp" />
-        </LinearLayout>
+        <Button
+            android:id="@+id/btnDownloads"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:text="التنزيلات"
+            android:textColor="#1565C0"
+            android:backgroundTint="#FFFFFF"
+            android:textSize="13sp" />
 
-        <!-- أزرار التحكم -->
         <Button
             android:id="@+id/btnScan"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:text="فحص أمان الملفات الآن"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:text="فحص الأمان"
             android:textColor="#FFFFFF"
-            android:backgroundTint="#1E88E5"
-            android:textSize="16sp"
-            android:layout_marginBottom="12dp" />
-
-        <Button
-            android:id="@+id/btnSync"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:text="تحديث ومزامنة الأذونات"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#43A047"
-            android:textSize="16sp" />
-
+            android:backgroundTint="#2E7D32"
+            android:textSize="13sp" />
     </LinearLayout>
-</ScrollView>
+
+    <!-- شريط الحالة -->
+    <TextView
+        android:id="@+id/tvSectionTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="الملفات الحديثة"
+        android:textColor="#37474F"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="6dp" />
+
+    <!-- قائمة الملفات الحقيقية -->
+    <ListView
+        android:id="@+id/lvFiles"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#FFFFFF"
+        android:divider="#ECEFF1"
+        android:dividerHeight="1dp" />
+
+</LinearLayout>
