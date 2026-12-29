@@ -1,4 +1,4 @@
-package com.securefiles
+package com.securefiles.app
 import android.os.Bundle
 import android.view.Gravity
 import android.widget.Button
